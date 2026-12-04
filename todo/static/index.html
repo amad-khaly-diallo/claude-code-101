@@ -45,7 +45,8 @@
       border: 2px solid var(--border); background: transparent; display: grid; place-items: center;
       color: var(--accent-text); font-size: 13px; padding: 0;
     }
-    li.done .check { background: var(--accent); border-color: var(--accent); cursor: default; }
+    li.done .check { background: var(--accent); border-color: var(--accent); }
+    .check:disabled { opacity: 0.5; cursor: wait; }
     .delete {
       border: 0; background: none; color: var(--muted); cursor: pointer;
       font-size: 18px; padding: 4px 8px; border-radius: 6px;
@@ -98,9 +99,14 @@
 
         const check = document.createElement("button");
         check.className = "check";
-        check.title = task.done ? "Terminée" : "Marquer comme terminée";
+        check.title = task.done ? "Marquer comme à faire" : "Marquer comme terminée";
         check.textContent = task.done ? "✓" : "";
-        if (!task.done) check.onclick = () => run(() => api("POST", `/api/tasks/${task.id}/done`));
+        const next = task.done ? "undone" : "done";
+        check.onclick = () => {
+          if (check.disabled) return;
+          check.disabled = true;  // évite qu'un double-clic envoie deux fois la même action
+          run(() => api("POST", `/api/tasks/${task.id}/${next}`)).finally(() => { check.disabled = false; });
+        };
 
         const title = document.createElement("span");
         title.className = "title";

@@ -18,6 +18,9 @@ def build_parser() -> argparse.ArgumentParser:
     done = sub.add_parser("done", help="Marquer une tâche comme terminée")
     done.add_argument("id", type=int)
 
+    undone = sub.add_parser("undone", help="Remettre une tâche à faire")
+    undone.add_argument("id", type=int)
+
     delete = sub.add_parser("delete", help="Supprimer une tâche")
     delete.add_argument("id", type=int)
 
@@ -42,6 +45,9 @@ def main(argv: list[str] | None = None) -> int:
         elif args.command == "done":
             task = store.mark_done(args.id)
             print(f"Terminée : #{task.id} {task.title}")
+        elif args.command == "undone":
+            task = store.mark_undone(args.id)
+            print(f"À faire : #{task.id} {task.title}")
         elif args.command == "delete":
             store.delete(args.id)
             print(f"Supprimée : #{args.id}")

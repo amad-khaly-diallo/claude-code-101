@@ -8,6 +8,7 @@ Un petit gestionnaire de tâches en ligne de commande, en Python pur (aucune dé
 python3 -m todo add Acheter du pain
 python3 -m todo list
 python3 -m todo done 1
+python3 -m todo undone 1
 python3 -m todo delete 1
 ```
 
@@ -43,9 +44,8 @@ tests/         # tests unittest
 ## Idées d'exercices pour le cours
 
 - Lancer `/init` pour générer un `CLAUDE.md`
-- Ajouter une commande `undo` (remettre une tâche à « non terminée »)
 - Ajouter une priorité (`--priority high|medium|low`) et trier `list` par priorité
 - Ajouter `list --pending` pour n'afficher que les tâches non terminées
 - Ajouter une commande `clear` qui supprime les tâches terminées
-- Web : pouvoir décocher une tâche, filtrer « À faire / Terminées », modifier un titre
+- Web : filtrer « À faire / Terminées », modifier un titre
 - Écrire les tests manquants (ex. `delete` avec un id inconnu)

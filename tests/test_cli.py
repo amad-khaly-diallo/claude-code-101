@@ -38,6 +38,14 @@ class CliTest(unittest.TestCase):
         _, out = self.run_cli("list")
         self.assertIn("[x] #1 Tâche", out)
 
+    def test_undone_removes_checkmark(self):
+        self.run_cli("add", "Tâche")
+        self.run_cli("done", "1")
+        code, _ = self.run_cli("undone", "1")
+        _, out = self.run_cli("list")
+        self.assertEqual(code, 0)
+        self.assertIn("[ ] #1 Tâche", out)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -30,14 +30,20 @@ class TaskStore:
         self.save(tasks)
         return task
 
-    def mark_done(self, task_id: int) -> Task:
+    def set_done(self, task_id: int, done: bool) -> Task:
         tasks = self.load()
         for task in tasks:
             if task.id == task_id:
-                task.done = True
+                task.done = done
                 self.save(tasks)
                 return task
         raise KeyError(f"Aucune tâche avec l'id {task_id}")
+
+    def mark_done(self, task_id: int) -> Task:
+        return self.set_done(task_id, True)
+
+    def mark_undone(self, task_id: int) -> Task:
+        return self.set_done(task_id, False)
 
     def delete(self, task_id: int) -> None:
         tasks = self.load()

@@ -27,6 +27,16 @@ class TaskStoreTest(unittest.TestCase):
         self.store.mark_done(task.id)
         self.assertTrue(self.store.load()[0].done)
 
+    def test_mark_undone(self):
+        task = self.store.add("Faire du sport")
+        self.store.mark_done(task.id)
+        self.store.mark_undone(task.id)
+        self.assertFalse(self.store.load()[0].done)
+
+    def test_mark_undone_unknown_id(self):
+        with self.assertRaises(KeyError):
+            self.store.mark_undone(42)
+
     def test_mark_done_unknown_id(self):
         with self.assertRaises(KeyError):
             self.store.mark_done(42)

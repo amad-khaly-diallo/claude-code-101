@@ -11,7 +11,7 @@ from .storage import DEFAULT_PATH, TaskStore
 STATIC_DIR = Path(__file__).parent / "static"
 store = TaskStore(Path(os.environ.get("TODO_FILE", DEFAULT_PATH)))
 
-TASK_DONE = re.compile(r"^/api/tasks/(\d+)/done$")
+TASK_STATUS = re.compile(r"^/api/tasks/(\d+)/(done|undone)$")
 TASK_ID = re.compile(r"^/api/tasks/(\d+)$")
 
 
@@ -47,9 +47,10 @@ class Handler(BaseHTTPRequestHandler):
             if not title:
                 return self._send_json({"error": "Le titre est obligatoire"}, 400)
             return self._send_json(store.add(title).to_dict(), 201)
-        if m := TASK_DONE.match(self.path):
+        if m := TASK_STATUS.match(self.path):
             try:
-                return self._send_json(store.mark_done(int(m.group(1))).to_dict())
+                task = store.set_done(int(m.group(1)), m.group(2) == "done")
+                return self._send_json(task.to_dict())
             except KeyError as exc:
                 return self._send_json({"error": exc.args[0]}, 404)
         self._send_json({"error": "Introuvable"}, 404)
